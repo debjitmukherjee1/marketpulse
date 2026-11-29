@@ -5,6 +5,7 @@
    modules/bundler in this project, so no shared imports between scripts). */
 (function () {
   "use strict";
+  const escHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const hState = {
     manifest: null,
@@ -60,9 +61,9 @@
       const row = document.createElement("div");
       row.className = "weight-row";
       row.innerHTML = `
-        <span class="weight-name" title="${idx.name}">${idx.name}</span>
-        <input type="range" min="0" max="100" step="1" value="${hState.weights[idx.code]}" data-code="${idx.code}" />
-        <span class="weight-val" id="hs-val-${idx.code}">${hState.weights[idx.code]}%</span>`;
+        <span class="weight-name" title="${escHtml(idx.name)}">${escHtml(idx.name)}</span>
+        <input type="range" min="0" max="100" step="1" value="${hState.weights[idx.code]}" data-code="${escHtml(idx.code)}" />
+        <span class="weight-val" id="hs-val-${escHtml(idx.code)}">${hState.weights[idx.code]}%</span>`;
       grid.appendChild(row);
     });
     grid.addEventListener("input", (e) => {
@@ -191,7 +192,7 @@
       renderScatter(portfolioCodesIncluded, weights, sliced, residual);
     } catch (e) {
       console.error(e);
-      warnBox.innerHTML = `<div class="notice notice-bad">${e.message || "Could not run backtest."}</div>`;
+      warnBox.innerHTML = `<div class="notice notice-bad">${escHtml(e.message || "Could not run backtest.")}</div>`;
     } finally {
       btn.textContent = "Run backtest";
       updateWeightTotal(); // restores correct disabled state

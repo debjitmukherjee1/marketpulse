@@ -9,6 +9,7 @@ const state = {
   compare: false,
 };
 let priceChart, simChart;
+const escHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // distinct-enough palette for the 15-way "compare all" overlay
 const PALETTE = ["#f3f3f1","#ff6a4a","#3ddc97","#8f7dff","#1fd8c4","#ffb35c",
@@ -60,7 +61,7 @@ function renderCards() {
     el.style.setProperty("--i", i);
     el.dataset.code = c.code;
     el.innerHTML = `
-      <div class="index-name">${c.name} <span class="index-country">· ${c.country}</span>${
+      <div class="index-name">${escHtml(c.name)} <span class="index-country">· ${escHtml(c.country)}</span>${
         c.source === "stale" ? ' <span class="small muted">· stale</span>' : ""
       }</div>
       <div class="index-level">${fmtNum(c.level)}</div>
