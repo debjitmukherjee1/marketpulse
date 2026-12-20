@@ -1,5 +1,5 @@
 /* security.js -- loaded before any other script on every page served from
-   debjitmukherjee1.github.io (added 23-Nov-2026 after an authorised red-team
+   debjitmukherjee.com (added 23-Nov-2026 after an authorised red-team
    test found DOM XSS in two same-origin tools).
 
    1. Clickjacking guard. GitHub Pages cannot send X-Frame-Options or a
