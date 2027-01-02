@@ -1,5 +1,5 @@
 {
-  "updated_at": "01 Jan 2027 13:51 UTC",
+  "updated_at": "02 Jan 2027 12:31 UTC",
   "cards": [
     {
       "code": "GSPC",
@@ -159,10 +159,10 @@
       "code": "BSESN",
       "name": "BSE Sensex",
       "country": "India",
-      "level": 82228.83,
-      "change_today": -0.02,
-      "ytd": -0.02,
-      "mu": -0.0398,
+      "level": 82154.55,
+      "change_today": -0.12,
+      "ytd": -0.12,
+      "mu": -0.0407,
       "sigma": 0.1508,
       "source": "live"
     }
